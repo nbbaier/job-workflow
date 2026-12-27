@@ -20,7 +20,7 @@ app.use("/api/*", (c, next) => {
   if (c.req.method === "OPTIONS") {
     return next();
   }
-  return bearerAuth({ token: c.env.API_TOKEN })(c, next);
+  return bearerAuth<{ Bindings: Env }>({ token: c.env.API_TOKEN })(c, next);
 });
 
 app.get("/", async (c) => {
